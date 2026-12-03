@@ -20,3 +20,28 @@ export function getTotalRevenueForInstructor(instructorId: number): number {
 
   return row?.total ?? 0;
 }
+
+/** Revenue for one calendar month (UTC). `month` is "YYYY-MM". */
+export type MonthlyRevenue = { month: string; amount: number };
+
+/**
+ * Revenue per calendar month (UTC), all time, oldest month first. Same revenue
+ * rules as the total. Months with no sales are not returned.
+ */
+export function getMonthlyRevenueForInstructor(
+  instructorId: number
+): MonthlyRevenue[] {
+  const month = sql<string>`substr(${purchases.createdAt}, 1, 7)`;
+
+  return db
+    .select({
+      month,
+      amount: sql<number>`sum(${purchases.pricePaid})`,
+    })
+    .from(purchases)
+    .innerJoin(courses, eq(purchases.courseId, courses.id))
+    .where(eq(courses.instructorId, instructorId))
+    .groupBy(month)
+    .orderBy(month)
+    .all();
+}

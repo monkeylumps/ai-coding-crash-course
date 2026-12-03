@@ -4,8 +4,12 @@ import { getCoursesByInstructor, getLessonCountForCourse } from "~/services/cour
 import { getEnrollmentCountForCourse } from "~/services/enrollmentService";
 import { getCurrentUserId } from "~/lib/session";
 import { getUserById } from "~/services/userService";
-import { getTotalRevenueForInstructor } from "~/services/revenueService";
+import {
+  getMonthlyRevenueForInstructor,
+  getTotalRevenueForInstructor,
+} from "~/services/revenueService";
 import { formatGbp } from "~/lib/utils";
+import { RevenueBarChart } from "~/components/revenue-bar-chart";
 import { Card, CardContent, CardFooter, CardHeader } from "~/components/ui/card";
 import { Button } from "~/components/ui/button";
 import { Skeleton } from "~/components/ui/skeleton";
@@ -59,8 +63,9 @@ export async function loader({ request }: Route.LoaderArgs) {
   });
 
   const totalRevenue = getTotalRevenueForInstructor(currentUserId);
+  const monthlyRevenue = getMonthlyRevenueForInstructor(currentUserId);
 
-  return { courses: coursesWithStats, totalRevenue };
+  return { courses: coursesWithStats, totalRevenue, monthlyRevenue };
 }
 
 function statusBadge(status: string) {
@@ -125,7 +130,7 @@ export function HydrateFallback() {
 export default function InstructorDashboard({
   loaderData,
 }: Route.ComponentProps) {
-  const { courses, totalRevenue } = loaderData;
+  const { courses, totalRevenue, monthlyRevenue } = loaderData;
 
   return (
     <div className="mx-auto max-w-7xl p-6 lg:p-8">
@@ -160,6 +165,17 @@ export default function InstructorDashboard({
           </p>
           <p className="text-3xl font-bold">{formatGbp(totalRevenue)}</p>
         </CardHeader>
+      </Card>
+
+      <Card className="mb-8">
+        <CardHeader>
+          <p className="text-sm font-medium text-muted-foreground">
+            Revenue by month
+          </p>
+        </CardHeader>
+        <CardContent>
+          <RevenueBarChart data={monthlyRevenue} />
+        </CardContent>
       </Card>
 
       {courses.length === 0 ? (
