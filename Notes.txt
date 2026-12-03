@@ -173,3 +173,10 @@ Grill > Spec > tickets > implement > review
 15 - goal
 
 cant use this until auto compaction gets good enough as you end up spening to much time in dumb zone
+
+16 - /code review
+this has a coding standards md file that we can add any of our own standards into so th at the get checked for in the repo
+
+17 - /implament-spec skilll
+
+18 - ask mat skill is good for getting up to speed with all the skills even thoes not metnioned in course
