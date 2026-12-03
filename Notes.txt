@@ -1,0 +1,173 @@
+150k rough line from smart to dumb zone re context tokens
+could be 200k for opus 5.5 up to 400k
+
+
+1 - how see context in real time
+code ~/.claude - something like this to open up the claude folder
+
+
+mkdir -p ~/.config/ccstatusline
+
+
+{
+  "version": 3,
+  "lines": [
+    [
+      {
+        "id": "1",
+        "type": "context-length",
+        "color": "yellow",
+        "bold": true,
+        "rawValue": true
+      },
+      {
+        "id": "2",
+        "type": "custom-text",
+        "customText": "(",
+        "color": "brightBlack",
+        "merge": "no-padding"
+      },
+      {
+        "id": "3",
+        "type": "context-percentage",
+        "color": "brightBlack",
+        "rawValue": true,
+        "merge": "no-padding"
+      },
+      {
+        "id": "4",
+        "type": "custom-text",
+        "customText": ")",
+        "color": "brightBlack",
+        "merge": "no-padding"
+      }
+    ],
+    [],
+    []
+  ],
+  "flexMode": "full-minus-40",
+  "compactThreshold": 60,
+  "colorLevel": 2,
+  "defaultSeparator": " ",
+  "inheritSeparatorColors": false,
+  "globalBold": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [" "],
+    "separatorInvertBackground": [false],
+    "startCaps": [],
+    "endCaps": [],
+    "autoAlign": false
+  }
+}
+
+
+2 - how to learn a repo / other things
+
+mkdir ../ai-coding-learning
+
+code ../ai-coding-learning
+
+npx skills@latest add mattpocock/skills
+
+installed teach skill
+
+clear
+
+/teach Teach me about this repo: ../ai-coding-crash-course I've done a little bit of vibe coding before. I know the basics of TypeScript. I've never worked in React before, and I'm not very clear about client and server, and certainly not about the database.
+
+3- grilling
+
+the grilling skill was installed but not for clauce had to run
+
+git config core.symlinks true
+
+example 
+
+/grill-me I would like to build a lesson comments feature.
+I think students should be able to comment on lessons they
+have access to. Instructors should also be able to comment
+on them as well.
+
+had to do /voice to turn that on and hold space to speak
+
+maybe install the skill from his repo as global?
+
+4- compaction
+
+/conpact with optionnal but useful instruction
+
+/compact Yeah, we're going to do some QA in this area.
+
+5 - hand off to other sessions
+
+/handoff to create it and then @ the file in a new session to read it in
+these are tmp files
+
+6 - boundrys 
+
+grill > implementation > QA
+
+choices
+
+continune
+/clear
+/compact
+/handoff
+subagent
+
+6 - Steering - Push vs pull
+
+agemtns.md are push and they go with every request and people are bloating them and causing side effects
+
+point by defult
+
+7- writing for agents
+
+/writing-for-agents
+example 
+I would like you to take the AGENTS.md file, especially the stuff about the database migrations and all of those steps, and put that behind a context pointer. It's just a little bit too large right now, and I don't want to have this in every model provider request.
+
+8 - skills are like agents.md but cross repos
+
+skill is a pointer packaged up
+
+9 - navigation pointers can be added to the agents.md file
+
+10 - prune agents md
+
+facts for the agent should live in one place
+
+rules for pruning
+single source of truth
+sediment 
+no opts - does not change output
+
+11 - calude init created .md files are to big
+
+so need to be pruned
+
+12 - auto memory system
+
+suggestes to turn this off by defult
+
+13 - large changes
+
+two docs
+spec
+tickets
+
+tickets live in devops / github
+
+
+14 - work order
+
+/to-spec skill use this after a grill
+
+Grill > Spec > tickets > implement > review 
+
+/to-tickets skill use this after spec is created and give it spec url
+
+/implament skilll that takes in a ticket url
+
+
