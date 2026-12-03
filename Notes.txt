@@ -170,4 +170,6 @@ Grill > Spec > tickets > implement > review
 
 /implament skilll that takes in a ticket url
 
+15 - goal
 
+cant use this until auto compaction gets good enough as you end up spening to much time in dumb zone
