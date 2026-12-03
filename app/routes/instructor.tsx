@@ -4,6 +4,8 @@ import { getCoursesByInstructor, getLessonCountForCourse } from "~/services/cour
 import { getEnrollmentCountForCourse } from "~/services/enrollmentService";
 import { getCurrentUserId } from "~/lib/session";
 import { getUserById } from "~/services/userService";
+import { getTotalRevenueForInstructor } from "~/services/revenueService";
+import { formatGbp } from "~/lib/utils";
 import { Card, CardContent, CardFooter, CardHeader } from "~/components/ui/card";
 import { Button } from "~/components/ui/button";
 import { Skeleton } from "~/components/ui/skeleton";
@@ -56,7 +58,9 @@ export async function loader({ request }: Route.LoaderArgs) {
     };
   });
 
-  return { courses: coursesWithStats };
+  const totalRevenue = getTotalRevenueForInstructor(currentUserId);
+
+  return { courses: coursesWithStats, totalRevenue };
 }
 
 function statusBadge(status: string) {
@@ -121,7 +125,7 @@ export function HydrateFallback() {
 export default function InstructorDashboard({
   loaderData,
 }: Route.ComponentProps) {
-  const { courses } = loaderData;
+  const { courses, totalRevenue } = loaderData;
 
   return (
     <div className="mx-auto max-w-7xl p-6 lg:p-8">
@@ -148,6 +152,15 @@ export default function InstructorDashboard({
           </Button>
         </Link>
       </div>
+
+      <Card className="mb-8 max-w-sm">
+        <CardHeader>
+          <p className="text-sm font-medium text-muted-foreground">
+            Total revenue
+          </p>
+          <p className="text-3xl font-bold">{formatGbp(totalRevenue)}</p>
+        </CardHeader>
+      </Card>
 
       {courses.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 text-center">

@@ -14,6 +14,20 @@ export function formatPrice(cents: number | null | undefined): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
+const gbpFormatter = new Intl.NumberFormat("en-GB", {
+  style: "currency",
+  currency: "GBP",
+});
+
+/**
+ * Format an amount in minor units (pence) as GBP, e.g. 1234 → "£12.34".
+ * Unlike formatPrice, zero renders as "£0.00" rather than "Free".
+ * The stored amounts are relabelled as GBP, not converted.
+ */
+export function formatGbp(minorUnits: number): string {
+  return gbpFormatter.format(minorUnits / 100);
+}
+
 export function formatDuration(
   minutes: number,
   showHours: boolean,

@@ -1704,6 +1704,44 @@ You've completed the Building REST APIs course. You now have the skills to build
 
   console.log("Created 5 individual purchases.");
 
+  // Additional purchases spread over roughly six months, across both
+  // instructors' courses, so the instructor dashboard shows real revenue
+  // figures. Prices are integer minor units; PPP purchases pay less.
+  const extraPurchases = [
+    { buyer: 0, course: course1, price: 4999, country: "US", ago: 178 },
+    { buyer: 1, course: course2, price: 5999, country: "US", ago: 170 },
+    { buyer: 2, course: course1, price: 2500, country: "IN", ago: 158 },
+    { buyer: 3, course: course1, price: 4999, country: "GB", ago: 141 },
+    { buyer: 4, course: course2, price: 3000, country: "BR", ago: 133 },
+    { buyer: 0, course: course2, price: 5999, country: "US", ago: 120 },
+    { buyer: 1, course: course1, price: 4999, country: "DE", ago: 109 },
+    { buyer: 2, course: course2, price: 5999, country: "US", ago: 97 },
+    { buyer: 3, course: course2, price: 3000, country: "BR", ago: 88 },
+    { buyer: 4, course: course1, price: 4999, country: "US", ago: 79 },
+    { buyer: 0, course: course1, price: 2500, country: "IN", ago: 70 },
+    { buyer: 1, course: course2, price: 5999, country: "CA", ago: 62 },
+    { buyer: 2, course: course1, price: 4999, country: "US", ago: 55 },
+    { buyer: 3, course: course1, price: 4999, country: "GB", ago: 38 },
+    { buyer: 4, course: course2, price: 5999, country: "US", ago: 27 },
+    { buyer: 0, course: course2, price: 3000, country: "BR", ago: 18 },
+    { buyer: 1, course: course1, price: 4999, country: "US", ago: 9 },
+    { buyer: 2, course: course2, price: 5999, country: "US", ago: 4 },
+  ];
+
+  db.insert(schema.purchases)
+    .values(
+      extraPurchases.map((p) => ({
+        userId: students[p.buyer].id,
+        courseId: p.course.id,
+        pricePaid: p.price,
+        country: p.country,
+        createdAt: daysAgo(p.ago),
+      }))
+    )
+    .run();
+
+  console.log(`Created ${extraPurchases.length} additional purchases.`);
+
   // ─── Teams, Team Members, and Coupons ───
   // Bossy McBossface bought 5 team seats for course 2; Olivia and Liam redeemed coupons
 
@@ -1790,7 +1828,9 @@ You've completed the Building REST APIs course. You now have the skills to build
   console.log("  Quizzes: 3");
   console.log("  Enrollments: 7");
   console.log("  Course ratings: 6");
-  console.log("  Purchases: 6 (5 individual + 1 team)");
+  console.log(
+    `  Purchases: ${6 + extraPurchases.length} (${5 + extraPurchases.length} individual + 1 team)`
+  );
   console.log("  Teams: 1 (with 5 coupons)");
 }
 
